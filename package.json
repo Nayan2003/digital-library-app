@@ -1,0 +1,21 @@
+{
+  "name": "personal-library",
+  "version": "1.0.0",
+  "description": "A polished personal offline library application",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev"
+  },
+  "keywords": [],
+  "author": "Nayan",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.4",
+    "pdfjs-dist": "^4.6.82",
+    "sql.js": "^1.12.0"
+  }
+}
