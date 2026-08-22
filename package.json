@@ -1,17 +1,64 @@
 {
   "name": "personal-library",
+  "productName": "Personal Library",
   "version": "1.0.0",
   "description": "A polished personal offline library application",
   "main": "src/main/main.js",
   "scripts": {
     "start": "electron .",
-    "dev": "electron . --dev"
+    "dev": "electron . --dev",
+    "generate-icons": "electron scripts/generate-icons.js",
+    "package": "npx @electron/packager . \"Personal Library\" --platform=win32 --arch=x64 --icon=assets/icon.ico --out=dist --overwrite",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.nayan.personallibrary",
+    "productName": "Personal Library",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "**/node_modules/sql.js/dist/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Personal Library",
+      "uninstallDisplayName": "${productName}",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "artifactName": "${productName} Setup ${version}.${ext}",
+      "deleteAppDataOnUninstall": false
+    }
   },
   "keywords": [],
   "author": "Nayan",
   "license": "MIT",
   "devDependencies": {
-    "electron": "^33.0.0"
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
   },
   "dependencies": {
     "chart.js": "^4.4.4",

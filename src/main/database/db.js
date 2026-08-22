@@ -106,8 +106,11 @@ function initDb() {
       // Locate the WASM file in node_modules
       locateFile: file => path.join(__dirname, '../../../node_modules/sql.js/dist/', file),
     });
-    _SQL = SQL;
-    _dbPath = path.join(app.getPath('userData'), 'library.db');
+    const userDataDir = app.getPath('userData');
+    if (!fs.existsSync(userDataDir)) {
+      fs.mkdirSync(userDataDir, { recursive: true });
+    }
+    _dbPath = path.join(userDataDir, 'library.db');
 
     if (fs.existsSync(_dbPath)) {
       const buf = fs.readFileSync(_dbPath);

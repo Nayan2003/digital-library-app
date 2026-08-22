@@ -32,6 +32,8 @@ async function createWindow() {
   registerSettingsIpc();
   registerFilesIpc(() => mainWindow); // pass getter so window is available
 
+  const iconPath = path.join(__dirname, '../../assets/icon.png');
+
   mainWindow = new BrowserWindow({
     width: 1280,
     height: 800,
@@ -39,6 +41,7 @@ async function createWindow() {
     minHeight: 600,
     frame: true,
     show: false,
+    icon: iconPath,
     backgroundColor: '#0f1117',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
@@ -61,6 +64,8 @@ async function createWindow() {
     mainWindow = null;
   });
 }
+
+app.setAppUserModelId('com.nayan.personallibrary');
 
 app.whenReady().then(createWindow).catch(err => {
   console.error('Startup error:', err);

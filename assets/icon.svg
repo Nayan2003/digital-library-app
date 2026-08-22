@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="40%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+
+    <!-- Accent Gradient -->
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="50%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+
+    <!-- Page Left Gradient -->
+    <linearGradient id="pageLeftGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+
+    <!-- Page Right Gradient -->
+    <linearGradient id="pageRightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+
+    <!-- Gold Bookmark Gradient -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+
+    <!-- Glow Filter -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- App Icon Base Background -->
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#bgGrad)" stroke="rgba(139, 92, 246, 0.4)" stroke-width="4"/>
+
+  <!-- Subtle Glowing Aura -->
+  <circle cx="256" cy="256" r="160" fill="#7c3aed" opacity="0.25" filter="url(#glow)"/>
+
+  <!-- Main Graphic Container with Shadow -->
+  <g filter="url(#subtleShadow)">
+    
+    <!-- Outer Book Hardcover (Dark Violet / Indigo) -->
+    <path d="M 120,360 C 180,340 235,355 256,375 C 277,355 332,340 392,360 L 404,175 C 344,155 289,170 256,192 C 223,170 168,155 108,175 Z" 
+          fill="url(#accentGrad)" stroke="#6366f1" stroke-width="3"/>
+
+    <!-- Left Book Pages Stack -->
+    <path d="M 125,352 C 182,334 234,348 256,368 L 256,186 C 234,166 182,152 125,170 Z" 
+          fill="url(#pageLeftGrad)"/>
+
+    <!-- Left Inner Page Lines -->
+    <path d="M 148,212 C 178,203 214,210 236,220" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+    <path d="M 148,245 C 178,236 214,243 236,253" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+    <path d="M 148,278 C 178,269 214,276 236,286" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+    <path d="M 148,311 C 178,302 214,309 236,319" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+
+    <!-- Right Book Pages Stack -->
+    <path d="M 387,352 C 330,334 278,348 256,368 L 256,186 C 278,166 330,152 387,170 Z" 
+          fill="url(#pageRightGrad)"/>
+
+    <!-- Right Inner Page Lines -->
+    <path d="M 276,220 C 298,210 334,203 364,212" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+    <path d="M 276,253 C 298,243 334,236 364,245" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+    <path d="M 276,286 C 298,276 334,269 364,278" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+    <path d="M 276,319 C 298,309 334,302 364,311" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+
+    <!-- Center Spine Spine Shading -->
+    <path d="M 254,186 Q 256,275 254,368 Q 256,275 258,186 Z" fill="rgba(71, 85, 105, 0.4)"/>
+
+    <!-- Golden Bookmark Ribbon -->
+    <path d="M 244,170 L 268,170 L 268,265 L 256,250 L 244,265 Z" fill="url(#goldGrad)" stroke="#b45309" stroke-width="1.5"/>
+
+    <!-- Decorative Digital Library Sparkles -->
+    <!-- Top Sparkle -->
+    <path d="M 256,92 L 262,112 L 282,118 L 262,124 L 256,144 L 250,124 L 230,118 L 250,112 Z" fill="#fbbf24"/>
+    <!-- Top Right Small Sparkle -->
+    <path d="M 360,110 L 364,122 L 376,126 L 364,130 L 360,142 L 356,130 L 344,126 L 356,122 Z" fill="#a78bfa"/>
+    <!-- Top Left Small Sparkle -->
+    <path d="M 145,115 L 148,125 L 158,128 L 148,131 L 145,141 L 142,131 L 132,128 L 142,125 Z" fill="#818cf8"/>
+
+  </g>
+</svg>
