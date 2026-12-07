@@ -1,30 +1,30 @@
-/* Dark Theme (Default) */
+/* Dark Theme (Default) — Sleek Teal/Slate + Gold Accent */
 :root, :root[data-theme="dark"] {
-  --bg-0: #0a0b0f;
-  --bg-1: #0f1117;
-  --bg-2: #161820;
-  --bg-3: #1e2030;
-  --bg-4: #252840;
+  --bg-0: #10191d;
+  --bg-1: #141f24;
+  --bg-2: #19272d;
+  --bg-3: #1f3037;
+  --bg-4: #263a42;
   
   --border: rgba(255, 255, 255, 0.06);
-  --border-hover: rgba(255, 255, 255, 0.12);
+  --border-hover: rgba(245, 196, 81, 0.35);
   
-  --text-primary: #e8eaf6;
-  --text-secondary: #a0a3b1;
-  --text-muted: #5c6080;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
   
-  --accent: #7c3aed;
-  --accent-2: #6366f1;
-  --accent-gradient: linear-gradient(135deg, #7c3aed, #6366f1);
-  --accent-glow: rgba(124, 58, 237, 0.3);
+  --accent: #f5c451;
+  --accent-2: #e5a93c;
+  --accent-gradient: linear-gradient(135deg, #f5c451, #e5a93c);
+  --accent-glow: rgba(245, 196, 81, 0.25);
   
   --success: #10b981;
   --warning: #f59e0b;
   --danger: #ef4444;
   
-  --sidebar-bg: #0d0e14;
-  --card-bg: #13151f;
-  --card-bg-hover: #1a1d2e;
+  --sidebar-bg: #111b20;
+  --card-bg: #1b282e;
+  --card-bg-hover: #22323a;
 }
 
 /* Light Theme */
@@ -54,4 +54,33 @@
   --sidebar-bg: #f8fafc;
   --card-bg: #ffffff;
   --card-bg-hover: #f1f5f9;
+}
+
+/* BookNest Midnight Theme — Deep Indigo + Blue/Violet Gradient */
+:root[data-theme="booknest"] {
+  --bg-0: #090c18;
+  --bg-1: #0c0f1d;
+  --bg-2: #121629;
+  --bg-3: #181e36;
+  --bg-4: #1f2644;
+
+  --border: rgba(255, 255, 255, 0.07);
+  --border-hover: rgba(99, 102, 241, 0.45);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --accent: #6366f1;
+  --accent-2: #3b82f6;
+  --accent-gradient: linear-gradient(135deg, #6366f1, #3b82f6);
+  --accent-glow: rgba(99, 102, 241, 0.35);
+
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  --sidebar-bg: #0a0d19;
+  --card-bg: #13182b;
+  --card-bg-hover: #192038;
 }

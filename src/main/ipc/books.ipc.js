@@ -9,7 +9,10 @@ module.exports = function registerBooksIpc() {
   ipcMain.handle('books:getBySection', (_e, sectionId) => booksDb.getBooksBySection(sectionId));
   ipcMain.handle('books:getById', (_e, id) => booksDb.getBookById(id));
   ipcMain.handle('books:getAll', () => booksDb.getAllBooks());
+  ipcMain.handle('books:getFavorites', () => booksDb.getFavoriteBooks());
+  ipcMain.handle('books:findByHash', (_e, hash) => booksDb.findBookByHash(hash));
   ipcMain.handle('books:search', (_e, query) => booksDb.searchBooks(query));
+  ipcMain.handle('books:toggleFavorite', (_e, id) => booksDb.toggleFavorite(id));
 
   ipcMain.handle('books:create', (_e, data) => {
     const book = booksDb.createBook(data);

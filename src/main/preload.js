@@ -1,5 +1,5 @@
 'use strict';
-const { contextBridge, ipcRenderer } = require('electron');
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
 
 // Expose a secure, typed API to the renderer process
 contextBridge.exposeInMainWorld('api', {
@@ -17,7 +17,10 @@ contextBridge.exposeInMainWorld('api', {
     getBySection: (sectionId) => ipcRenderer.invoke('books:getBySection', sectionId),
     getById: (id) => ipcRenderer.invoke('books:getById', id),
     getAll: () => ipcRenderer.invoke('books:getAll'),
+    getFavorites: () => ipcRenderer.invoke('books:getFavorites'),
+    findByHash: (hash) => ipcRenderer.invoke('books:findByHash', hash),
     search: (query) => ipcRenderer.invoke('books:search', query),
+    toggleFavorite: (id) => ipcRenderer.invoke('books:toggleFavorite', id),
     create: (data) => ipcRenderer.invoke('books:create', data),
     update: (id, fields) => ipcRenderer.invoke('books:update', id, fields),
     updateProgress: (id, currentPage, totalPages) => ipcRenderer.invoke('books:updateProgress', id, currentPage, totalPages),
@@ -65,9 +68,37 @@ contextBridge.exposeInMainWorld('api', {
     getAll: () => ipcRenderer.invoke('settings:getAll'),
   },
 
-  // ─── Files ─────────────────────────────────────────────────────────
+  // ─── Collections ──────────────────────────────────────────────────
+  collections: {
+    getAll: () => ipcRenderer.invoke('collections:getAll'),
+    getById: (id) => ipcRenderer.invoke('collections:getById', id),
+    create: (data) => ipcRenderer.invoke('collections:create', data),
+    update: (id, fields) => ipcRenderer.invoke('collections:update', id, fields),
+    delete: (id) => ipcRenderer.invoke('collections:delete', id),
+    addBook: (bookId, collectionId) => ipcRenderer.invoke('collections:addBook', bookId, collectionId),
+    removeBook: (bookId, collectionId) => ipcRenderer.invoke('collections:removeBook', bookId, collectionId),
+    getBooks: (collectionId) => ipcRenderer.invoke('collections:getBooks', collectionId),
+    getForBook: (bookId) => ipcRenderer.invoke('collections:getForBook', bookId),
+  },
+
+  // ─── Reading Goals ────────────────────────────────────────────────
+  goals: {
+    getAll: () => ipcRenderer.invoke('goals:getAll'),
+    upsert: (data) => ipcRenderer.invoke('goals:upsert', data),
+    getProgress: () => ipcRenderer.invoke('goals:getProgress'),
+  },
+
+  // ─── Files & Managed Vault ────────────────────────────────────────
   files: {
+    getPathForFile: (file) => webUtils.getPathForFile(file),
     selectPdf: () => ipcRenderer.invoke('files:selectPdf'),
+    importPdfs: (sectionId) => ipcRenderer.invoke('files:importPdfs', sectionId),
+    importPaths: (filePaths, sectionId) => ipcRenderer.invoke('files:importPaths', filePaths, sectionId),
+    importFolder: (sectionId) => ipcRenderer.invoke('files:importFolder', sectionId),
+    migrateToVault: (bookId) => ipcRenderer.invoke('files:migrateToVault', bookId),
+    saveCover: (bookId, dataUrl) => ipcRenderer.invoke('files:saveCover', bookId, dataUrl),
+    getVaultStats: () => ipcRenderer.invoke('files:getVaultStats'),
+    openVaultFolder: () => ipcRenderer.invoke('files:openVaultFolder'),
     exists: (filePath) => ipcRenderer.invoke('files:exists', filePath),
     readPdf: (filePath) => ipcRenderer.invoke('files:readPdf', filePath),
     showInExplorer: (filePath) => ipcRenderer.invoke('files:showInExplorer', filePath),

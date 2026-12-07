@@ -127,8 +127,10 @@ function initDb() {
     _db.pragma('foreign_keys = ON');
 
     const { initSchema } = require('./schema');
+    const { runMigrations } = require('./migrations');
     initSchema(_db);
-    saveDb(); // save initial schema
+    runMigrations(_db);
+    saveDb(); // save initial schema & migrations
     return _db;
   })();
 

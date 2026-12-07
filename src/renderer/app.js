@@ -6,9 +6,21 @@
   const settings = await window.api.settings.getAll();
   window.store.set('settings', settings);
 
-  // Apply theme
-  const theme = settings.theme || 'dark';
-  document.documentElement.setAttribute('data-theme', theme);
+  // Apply structural theme & layout (default to BookNest Midnight)
+  const initialLayout = settings.layoutTheme || 'booknest';
+  window.ThemeEngine.apply(initialLayout);
+
+  // Sync user name across topbar & sidebar profile
+  const userName = settings.userName || 'Nayan';
+  const initial = userName.charAt(0).toUpperCase();
+  const topName = document.getElementById('topbarUserName');
+  const topAv = document.getElementById('topbarAvatar');
+  const bnName = document.getElementById('bnProfileName');
+  const bnAv = document.getElementById('bnProfileAvatar');
+  if (topName) topName.textContent = userName;
+  if (topAv) topAv.textContent = initial;
+  if (bnName) bnName.textContent = userName;
+  if (bnAv) bnAv.textContent = initial;
 
   // Configure page flip
   window.PageFlip.setEnabled(settings.pageAnimation !== 'false');
@@ -23,9 +35,24 @@
     });
   });
 
-  // Wire search trigger
+  // Wire search triggers
   document.getElementById('searchTrigger')?.addEventListener('click', () => {
     window.Search.open();
+  });
+  document.getElementById('bnSearchBtn')?.addEventListener('click', () => {
+    window.Search.open();
+  });
+  document.getElementById('bnActivityBtn')?.addEventListener('click', () => {
+    window.router.navigate('activity');
+  });
+  document.getElementById('bnQuickThemeBtn')?.addEventListener('click', () => {
+    window.router.navigate('themes');
+  });
+  document.getElementById('bnSidebarExploreBtn')?.addEventListener('click', () => {
+    window.router.navigate('library');
+  });
+  document.getElementById('bnSidebarProfile')?.addEventListener('click', () => {
+    window.router.navigate('settings');
   });
 
   // Global keyboard shortcuts
@@ -49,9 +76,10 @@
   document.addEventListener('reader:closed', async () => {
     const currentView = window.router.getCurrentView();
     const currentParams = window.router.getCurrentParams();
-    // Refresh analytics and current view
     if (currentView === 'section-detail' && currentParams) {
       await window.router.navigate('section-detail', currentParams);
+    } else if (currentView === 'dashboard') {
+      await window.router.navigate('dashboard');
     }
   });
 
@@ -59,7 +87,6 @@
   await window.router.navigate('dashboard');
 
   // Show welcome toast
-  const userName = settings.userName || 'there';
   window.Toast.info(`${fmt.greeting()}, ${userName}! 👋`, 2500);
 
   // Refresh streak on startup

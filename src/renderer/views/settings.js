@@ -3,11 +3,20 @@
  */
 window.SettingsView = {
   settings: {},
+  vaultStats: null,
+  unmanagedCount: 0,
 
   async mount(container) {
     container.innerHTML = this._skeleton();
     try {
-      this.settings = await window.api.settings.getAll() || {};
+      const [settings, vaultStats, allBooks] = await Promise.all([
+        window.api.settings.getAll(),
+        window.api.files.getVaultStats(),
+        window.api.books.getAll(),
+      ]);
+      this.settings = settings || {};
+      this.vaultStats = vaultStats || { booksDir: '', fileCount: 0, totalBytes: 0 };
+      this.unmanagedCount = (allBooks || []).filter(b => !b.is_managed).length;
       container.innerHTML = this._render();
       this._bindEvents(container);
     } catch (err) {
@@ -58,9 +67,10 @@ window.SettingsView = {
               <div class="settings-row-label">Theme</div>
               <div class="settings-row-sub">Choose your color scheme</div>
             </div>
-            <div style="display:flex;gap:8px">
-              <button class="btn ${theme==='dark'?'btn-primary':'btn-secondary'}" data-theme="dark" id="themeDark">Dark</button>
-              <button class="btn ${theme==='light'?'btn-primary':'btn-secondary'}" data-theme="light" id="themeLight">Light</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn ${window.ThemeEngine?.getCurrent().id==='booknest'?'btn-primary':'btn-secondary'}" data-layout-theme="booknest">🌌 BookNest Midnight</button>
+              <button class="btn ${window.ThemeEngine?.getCurrent().id==='teal-gold'?'btn-primary':'btn-secondary'}" data-layout-theme="teal-gold">🌙 Teal Gold Studio</button>
+              <button class="btn ${window.ThemeEngine?.getCurrent().id==='booknest-light'?'btn-primary':'btn-secondary'}" data-layout-theme="booknest-light">☀️ BookNest Daylight</button>
             </div>
           </div>
         </div>
@@ -132,6 +142,28 @@ window.SettingsView = {
           </div>
         </div>
 
+        <!-- Managed Library Vault -->
+        <div class="settings-section">
+          <div class="settings-section-title">🗄️ App Library Vault</div>
+          <div class="settings-row">
+            <div>
+              <div class="settings-row-label">Managed PDF Storage</div>
+              <div class="settings-row-sub">${this.vaultStats?.fileCount || 0} PDFs stored · ${fmt.fileSize(this.vaultStats?.totalBytes || 0)} used</div>
+              <div class="settings-row-sub" style="font-size:11px;opacity:0.7;margin-top:2px;word-break:break-all">${this._esc(this.vaultStats?.booksDir || '')}</div>
+            </div>
+            <button class="btn btn-secondary" id="openVaultBtn">Open Folder</button>
+          </div>
+          ${this.unmanagedCount > 0 ? `
+            <div class="settings-row">
+              <div>
+                <div class="settings-row-label">Migrate External Books (${this.unmanagedCount})</div>
+                <div class="settings-row-sub">Copy older path-only books safely into the app vault</div>
+              </div>
+              <button class="btn btn-primary" id="migrateVaultBtn">Migrate All</button>
+            </div>
+          ` : ''}
+        </div>
+
         <!-- Data -->
         <div class="settings-section">
           <div class="settings-section-title">💾 Data</div>
@@ -186,18 +218,21 @@ window.SettingsView = {
   _bindEvents(container) {
     // User name
     container.querySelector('#userNameInput')?.addEventListener('change', async (e) => {
-      await this._save('userName', e.target.value.trim());
-      window.store.set('settings', { ...this.settings, userName: e.target.value.trim() });
+      const val = e.target.value.trim() || 'Nayan';
+      await this._save('userName', val);
+      window.store.set('settings', { ...this.settings, userName: val });
+      const initial = val.charAt(0).toUpperCase();
+      document.getElementById('topbarUserName') && (document.getElementById('topbarUserName').textContent = val);
+      document.getElementById('topbarAvatar') && (document.getElementById('topbarAvatar').textContent = initial);
+      document.getElementById('bnProfileName') && (document.getElementById('bnProfileName').textContent = val);
+      document.getElementById('bnProfileAvatar') && (document.getElementById('bnProfileAvatar').textContent = initial);
     });
 
-    // Theme
-    container.querySelectorAll('[data-theme]').forEach(btn => {
+    // Layout Theme
+    container.querySelectorAll('[data-layout-theme]').forEach(btn => {
       btn.addEventListener('click', async () => {
-        const t = btn.dataset.theme;
-        await this._save('theme', t);
-        document.documentElement.setAttribute('data-theme', t);
-        container.innerHTML = this._render();
-        this._bindEvents(container);
+        const id = btn.dataset.layoutTheme;
+        await window.ThemeEngine.setTheme(id);
       });
     });
 
@@ -230,6 +265,27 @@ window.SettingsView = {
     });
     container.querySelector('#defaultSortSelect')?.addEventListener('change', async (e) => {
       await this._save('defaultSort', e.target.value);
+    });
+
+    // Vault actions
+    container.querySelector('#openVaultBtn')?.addEventListener('click', () => {
+      window.api.files.openVaultFolder();
+    });
+    container.querySelector('#migrateVaultBtn')?.addEventListener('click', async () => {
+      const books = await window.api.books.getAll();
+      const targets = books.filter(b => !b.is_managed);
+      let moved = 0;
+      let failed = 0;
+      for (const b of targets) {
+        try {
+          await window.api.files.migrateToVault(b.id);
+          moved++;
+        } catch {
+          failed++;
+        }
+      }
+      window.Toast.success(`Migrated ${moved} book(s) to app vault${failed ? ` (${failed} missing on disk)` : ''}!`);
+      await this.mount(container);
     });
 
     // Export

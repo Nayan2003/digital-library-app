@@ -1,6 +1,7 @@
 'use strict';
 const { getDb } = require('./db');
 const { generateId } = require('../utils/id');
+const { deleteManagedPdf, deleteCoverImage } = require('../utils/storage');
 
 /** @returns {object[]} All sections ordered by created_at DESC */
 function getAllSections() {
@@ -45,16 +46,22 @@ function updateSection(id, name) {
  */
 function deleteSection(id, deleteBooks = false) {
   const db = getDb();
+  const books = db.prepare('SELECT id, file_path, cover_path, is_managed FROM books WHERE section_id = ?').all(id);
   const del = db.transaction(() => {
-    const books = db.prepare('SELECT id FROM books WHERE section_id = ?').all(id);
     for (const book of books) {
       db.prepare('DELETE FROM reading_sessions WHERE book_id = ?').run(book.id);
       db.prepare('DELETE FROM bookmarks WHERE book_id = ?').run(book.id);
+      db.prepare('DELETE FROM book_collections WHERE book_id = ?').run(book.id);
     }
     db.prepare('DELETE FROM books WHERE section_id = ?').run(id);
     db.prepare('DELETE FROM sections WHERE id = ?').run(id);
   });
   del();
+
+  for (const book of books) {
+    if (book.is_managed) deleteManagedPdf(book.file_path);
+    if (book.cover_path) deleteCoverImage(book.cover_path);
+  }
 }
 
 module.exports = { getAllSections, getSectionById, createSection, updateSection, deleteSection };

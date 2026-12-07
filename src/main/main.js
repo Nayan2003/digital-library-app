@@ -14,6 +14,8 @@ const registerAnalyticsIpc = require('./ipc/analytics.ipc');
 const registerActivityIpc = require('./ipc/activity.ipc');
 const registerSettingsIpc = require('./ipc/settings.ipc');
 const registerFilesIpc = require('./ipc/files.ipc');
+const registerCollectionsIpc = require('./ipc/collections.ipc');
+const registerGoalsIpc = require('./ipc/goals.ipc');
 
 let mainWindow = null;
 let appSessionId = null;
@@ -31,6 +33,8 @@ async function createWindow() {
   registerActivityIpc();
   registerSettingsIpc();
   registerFilesIpc(() => mainWindow); // pass getter so window is available
+  registerCollectionsIpc();
+  registerGoalsIpc();
 
   const iconPath = path.join(__dirname, '../../assets/icon.png');
 

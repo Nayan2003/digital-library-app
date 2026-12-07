@@ -10,6 +10,7 @@ window.router = (() => {
     'statistics': () => window.StatisticsView,
     'activity': () => window.ActivityView,
     'settings': () => window.SettingsView,
+    'themes': () => window.ThemesView,
   };
 
   let _currentView = null;

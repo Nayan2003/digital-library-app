@@ -91,7 +91,8 @@ function initSchema(db) {
 
   // Seed default settings
   const defaults = [
-    ['theme', 'dark'],
+    ['theme', 'booknest'],
+    ['layoutTheme', 'booknest'],
     ['pageAnimation', 'true'],
     ['animationSpeed', '400'],
     ['defaultZoom', '1.0'],
